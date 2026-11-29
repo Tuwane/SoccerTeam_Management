@@ -1,0 +1,36 @@
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Python Bytecode & Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Environment Variables & Secrets (API keys, DB URLs)
+.env
+.env.*
+!.env.example
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local Databases & Logs
+*.db
+*.sqlite3
+*.log
+
+# Testing & Coverage Reports
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS-Generated Files
+.DS_Store
+Thumbs.db
