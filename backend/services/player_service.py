@@ -69,6 +69,8 @@ def is_jersey_number_taken(
     generate_player_id() get new id
     is_jersey_number_taken() checking jersey number available
     """
+    
+    #creating the player 
 def create_player(player_data:Player_Create):
     players = load_players()
     
@@ -93,3 +95,20 @@ def create_player(player_data:Player_Create):
     save_players(players)
     
     return new_player
+
+def get_all_players():
+    players = load_players()
+    
+    return players
+
+def get_player_by_id(player_id:int):
+    
+    players = load_players()
+    
+    for pla in players:
+        if pla["id"] == player_id:
+            
+            return pla
+    raise ValueError(
+        "Player not found"
+    )
