@@ -1,0 +1,12 @@
+[{
+    "id": 1,
+    "first_name": "Mohapi",
+    "last_name": "Mofokeng",
+    "age": 24,
+    "jersey_number": 10,
+    "position": "MIDFIELDER",
+    "playing_role": "CENTRAL_MIDFIELDER",
+    "is_active": true
+}
+
+]
