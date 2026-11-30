@@ -7,6 +7,107 @@
     "position": "MIDFIELDER",
     "playing_role": "CENTRAL_MIDFIELDER",
     "is_active": true
-}
+},
+
+  {
+    "id": 2,
+    "first_name": "Thabo",
+    "last_name": "Khumalo",
+    "age": 27,
+    "jersey_number": 1,
+    "position": "GOALKEEPER",
+    "playing_role": "SWEEPER_KEEPER",
+    "is_active": true
+  },
+  {
+    "id": 3,
+    "first_name": "Sipho",
+    "last_name": "Ndlovu",
+    "age": 25,
+    "jersey_number": 4,
+    "position": "DEFENDER",
+    "playing_role": "CENTER_BACK",
+    "is_active": true
+  },
+  {
+    "id": 4,
+    "first_name": "Lerato",
+    "last_name": "Mokoena",
+    "age": 22,
+    "jersey_number": 2,
+    "position": "DEFENDER",
+    "playing_role": "RIGHT_BACK",
+    "is_active": true
+  },
+  {
+    "id": 5,
+    "first_name": "Bongani",
+    "last_name": "Zungu",
+    "age": 29,
+    "jersey_number": 6,
+    "position": "MIDFIELDER",
+    "playing_role": "DEFENSIVE_MIDFIELDER",
+    "is_active": true
+  },
+  {
+    "id": 6,
+    "first_name": "Kabelo",
+    "last_name": "Dlamini",
+    "age": 23,
+    "jersey_number": 7,
+    "position": "MIDFIELDER",
+    "playing_role": "ATTACKING_MIDFIELDER",
+    "is_active": true
+  },
+  {
+    "id": 7,
+    "first_name": "Teboho",
+    "last_name": "Modise",
+    "age": 26,
+    "jersey_number": 9,
+    "position": "FORWARD",
+    "playing_role": "STRIKER",
+    "is_active": true
+  },
+  {
+    "id": 8,
+    "first_name": "Sibusiso",
+    "last_name": "Vilakazi",
+    "age": 31,
+    "jersey_number": 11,
+    "position": "FORWARD",
+    "playing_role": "LEFT_WINGER",
+    "is_active": false
+  },
+  {
+    "id": 9,
+    "first_name": "Katlego",
+    "last_name": "Mphela",
+    "age": 21,
+    "jersey_number": 3,
+    "position": "DEFENDER",
+    "playing_role": "LEFT_BACK",
+    "is_active": true
+  },
+  {
+    "id": 10,
+    "first_name": "Andile",
+    "last_name": "Jali",
+    "age": 28,
+    "jersey_number": 8,
+    "position": "MIDFIELDER",
+    "playing_role": "BOX_TO_BOX_MIDFIELDER",
+    "is_active": true
+  },
+  {
+    "id": 11,
+    "first_name": "Themba",
+    "last_name": "Zwane",
+    "age": 30,
+    "jersey_number": 18,
+    "position": "FORWARD",
+    "playing_role": "RIGHT_WINGER",
+    "is_active": false
+  }
 
 ]

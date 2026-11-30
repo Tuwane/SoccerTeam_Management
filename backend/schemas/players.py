@@ -25,14 +25,34 @@ class Player_Role(str, Enum):
     
 #---------BaseModel for player Reg-
 class Player_Create(BaseModel):
-    first_name : str = Field(min_legth=8,max_length=30)
+    first_name : str = Field(min_length=8,max_length=30)
     middle_name : str  | None = None
-    last_name : str = Field(min_legth=8,max_length=30)
+    last_name : str = Field(min_length=8,max_length=30)
     nick_name : str  | None = None
     age:int = Field(ge = 8, le=50)
     jersey_number : int= Field(ge = 1 , le=99)
     position : Position
     player_role : Player_Role
+
+#---------BaseModel for updating players---------
+
+class Player_Update(BaseModel):
+
+    first_name: str | None = Field(default=None, min_length=8, max_length=30)
+
+    middle_name: str | None = None
+
+    last_name: str | None = Field(default=None, min_length=8, max_length=30)
+
+    nick_name: str | None = None
+
+    age: int | None = Field(default=None, ge=8, le=50)
+
+    jersey_number: int | None = Field(default=None, ge=1, le=99)
+
+    position: Position | None = None
+
+    player_role: Player_Role | None = None
     
 class PlayersRespo(Player_Create):
     id:int

@@ -1,67 +1,42 @@
-import json
-from pathlib import Path
-from schemas.players import Player_Create
-
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-
-PLAYER_FILE = BASE_DIR / "storage_team"/"players.json"
-
-#-------we load file here
-def load_players() -> list[dict]:
+from schemas.players import(
+    Player_Create,
+    Player_Update
     
-    try:
-        if not PLAYER_FILE.exists():
-            #if no file create
-            PLAYER_FILE.parent.mkdir(parents=True,exist_ok=True)
-            
-            with open(PLAYER_FILE,"r" ,encoding="utf-8") as play:
-                players = json.load(play)
-        
-        if not isinstance(players, list):
-            raise ValueError(
-                "player storage must contain json list not dict"
-            ) 
-        return players
-    
-    except json.JSONDecodeError:
-        raise RuntimeError(
-            "Player Json file contain invalid data"
-        ) from error
-        
-    except OSError as error:
-        raise RuntimeError(
-            "Unable to read file "
-        ) from error
-#---We save file here
+)
 
-def save_players(players: list[dict])->None:
-    
-    try:
-        with open(PLAYER_FILE, "w", encoding="utf-8") as play:
-            json.dump(players,play, indent=4)
-            
-    except OSError as error:
-        raise RuntimeError(
-            "Unable to save player records"
-        )    from error
-#------we generate new id 
+from storage.player_storage import (
+    load_players,
+    save_players   
+)
+#------all player-
+def get_all_players():
+    players = load_players()
+    return players
+
+#------we generate new player id 
 def generate_player_id(players:list[dict])->int:
     if not players:
         return 1
     return max(player["id"] for player in players ) + 1
 
+
+#------generating jearsy number
 def is_jersey_number_taken(
-    jersey_number:int,
-    players: list[dict],
-    exclude_player_id:int | None = None
-) -> bool:
+    jersey_number: int,
+    exclude_player_id: int | None = None
+):
+    players = load_players()
+
+    for ply in players:
+        if (
+            ply["jersey_number"] == jersey_number
+            and ply["id"] != exclude_player_id
+        ):
+            return True
+
+    return False
     
-    return any(
-        player["jersey_number"] == jersey_number
-        and player["id"] != exclude_player_id
-        for player in players
-    )
+    
     """_summary_
     
     load_players()->loading players in file
@@ -76,7 +51,7 @@ def create_player(player_data:Player_Create):
     
     if is_jersey_number_taken(
         jersey_number=player_data.jersey_number,
-        players=players
+        
     ):
         raise ValueError(
             f"Jersey Number{player_data.jersey_number} is assigned"
@@ -112,3 +87,93 @@ def get_player_by_id(player_id:int):
     raise ValueError(
         "Player not found"
     )
+
+def update_player(player_id:int, player_data:Player_Update):
+    players = load_players()
+    for ply in players:
+        if ply["id"] == player_id:
+            
+            update_data = player_data.model_dump(
+                exclude_unset=True
+            )
+            #change jersy number
+           # jersey_number = player_data["jersey_number"]
+            if "jersey_number" in update_data:
+                if is_jersey_number_taken(
+                    update_data["jersey_number"],
+                    exclude_player_id=player_id
+                ):
+                    raise ValueError(
+                        "jersey number already exists."
+                    )
+            ply.update(update_data)
+            
+            save_players(players)
+            return ply
+        
+    raise ValueError(
+        "Player not found"
+    )
+#--------Edit player
+def edit_player(player_id:int, player_data:Player_Update):
+    players = load_players()
+    
+    for ply in players:
+        if ply["id"] == player_id:
+            
+            update_ply= player_data.model_dump(
+                exclude_unset=True
+            )
+            
+            
+            if "jersey_number" in update_ply:
+                
+                if is_jersey_number_taken(
+                    update_ply["jersey_number"],
+                    exclude_player_id=player_id
+                ):
+                    raise ValueError(
+                        "jersey number already exists."
+                    )
+            
+            ply.update(update_ply)
+            
+            save_players(players)
+            
+            return ply
+        raise ValueError(
+            "Player not found"
+        )
+                
+    #--------delete one 
+def delete_player(player_id:int):
+    players = load_players()
+    
+    for ply in players:
+        if ply["id"]==players:
+            players.remove(ply)
+            
+            save_players(players)
+            
+            return {
+                "message":"Player was deleted",
+                "deleted player":ply
+            }
+    raise ValueError("player not found")
+#----------delete all
+def delete_all():
+    players = load_players()
+    
+    if not players:
+        raise ValueError(
+            "No players to be deleted"
+        )
+        
+    deleted_count = len(players)
+        
+    save_players([])
+    
+    return {
+        "message": "All players deleted ",
+        "delete count":deleted_count
+    }

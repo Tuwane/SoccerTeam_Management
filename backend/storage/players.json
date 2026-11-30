@@ -1,0 +1,9 @@
+[
+    {
+        "id": 1,
+        "name": "John",
+        "age": 25,
+        "jersey_number": 7,
+        "position": "Striker"
+    }
+]
