@@ -150,7 +150,7 @@ def delete_player(player_id:int):
     players = load_players()
     
     for ply in players:
-        if ply["id"]==players:
+        if ply["id"]==player_id:
             players.remove(ply)
             
             save_players(players)
@@ -160,6 +160,9 @@ def delete_player(player_id:int):
                 "deleted player":ply
             }
     raise ValueError("player not found")
+
+
+
 #----------delete all
 def delete_all():
     players = load_players()

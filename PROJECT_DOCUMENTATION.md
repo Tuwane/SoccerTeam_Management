@@ -1,120 +1,171 @@
-Players Management System
+# PLAYERS MANAGEMENT SYSTEM
+### Project Documentation
 
-Development Progress Report
+**Project:** Players Management System  
+**Developer:** Mohapi Mofokeng  
+**Project Code:** flet067  
+**Status:** Backend CRUD Completed – Frontend Integration Next
 
-Project: Players Management System
-Frontend: Python Flet
-Backend: Python FastAPI
-Data Storage: JSON
-Status: Backend service development – CRUD implementation
+---
 
-1. Project Overview
+## 1. Project Overview
 
-The Players Management System is designed to help local football coaches manage their teams more efficiently. The application aims to simplify player registration, record management, and team administration.
+Players Management System is a soccer team management application designed to help local football coaches register, organise and manage their players.
 
-The project is being developed using a separate frontend and backend architecture, allowing the user interface and application logic to operate independently.
+The system aims to simplify player administration by providing a central place to store and manage player information.
 
-2. Project Architecture
+The long-term goal is to develop a practical application that local football coaches can use to manage their teams more efficiently.
 
-The project is divided into two main components:
+## 2. Project Objectives
 
-Frontend (Flet): Responsible for the application's user interface and user interaction.
+- Register new soccer players.
+- Retrieve all registered players.
+- Search for individual players using their IDs.
+- Update existing player information.
+- Delete individual players.
+- Delete all registered players.
+- Provide an easy-to-use graphical interface for coaches.
 
-Backend (FastAPI): Responsible for processing requests, validating information, managing player records, and handling application logic.
+## 3. Technology Stack
 
-For the initial development phase, JSON files are being used for data storage. SQLite and SQLAlchemy are planned for a future database integration phase.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| Flet 1.0.5 | Frontend development |
+| FastAPI | Backend and REST API |
+| Pydantic | Data validation and schemas |
+| JSON | Temporary data storage |
+| HTTP | Communication between frontend and backend |
+| Swagger UI | API testing and documentation |
 
-3. Backend Development Completed So Far
+**Future technologies:**
+- SQLite
+- SQLAlchemy
+- Database integration
 
-The backend has been organised into separate modules:
+## 4. System Architecture
 
-Schemas: Created Pydantic models for player registration and updates using Player_Create and Player_Update.
+The application follows a separated frontend and backend architecture.
 
-Services: Implemented player management functions.
+### Frontend
+Built with Flet.
 
-Storage: Created functions to load and save player records in JSON.
+Responsibilities:
+- User interface.
+- Player registration forms.
+- Player information display.
+- Editing player information.
+- Deleting players.
+- Dashboard and navigation.
 
-Data Management: Established automatic player ID generation and jersey number uniqueness checks.
+### Backend
+Built with FastAPI.
 
-4. Player Management Operations (CRUD)
+Responsibilities:
+- Receive HTTP requests.
+- Validate incoming information.
+- Execute business logic.
+- Manage player records.
+- Return JSON responses.
 
-The following operations have been implemented in the service layer:
+### Storage
+Currently uses JSON files.
 
-Operation
+The backend handles reading and writing player information.
 
-Function
+The frontend does not access JSON files directly. All communication happens through the FastAPI API.
 
-Purpose
+## 5. Backend Project Structure
 
-Create
+The backend follows a modular architecture.
 
-create_player()
+- `main.py` – Creates and configures the FastAPI application.
+- `routers/` – Defines API endpoints.
+- `schemas/` – Defines data validation models.
+- `services/` – Contains business logic and CRUD operations.
+- `storage/` – Handles JSON file operations.
+- `data/` – Stores player information in JSON format.
 
-Register a new player.
+## 6. Implemented CRUD Operations
 
-Read
+All six API operations have been implemented and tested.
 
-get_all_players()
+| Operation | HTTP Method | Function |
+|---|---|---|
+| Register player | POST | Create a new player |
+| Retrieve all players | GET | Return all registered players |
+| Retrieve player by ID | GET | Find a specific player |
+| Update player | PATCH | Modify existing player information |
+| Delete player by ID | DELETE | Remove a specific player |
+| Delete all players | DELETE | Remove all registered players |
 
-Retrieve all registered players.
+### API Testing
 
-Read
+Swagger UI is used to test the backend endpoints.
 
-get_player_by_id()
+All implemented CRUD operations have been successfully tested.
 
-Retrieve a specific player.
+## 7. Data Management
 
-Update
+Player information is currently stored in JSON files.
 
-edit_player()
+The backend uses dedicated storage functions to load and save player records.
 
-Edit existing player information.
+Player IDs help identify individual records during retrieval, updating and deletion.
 
-Delete
+This approach allows development to continue before introducing a relational database.
 
-delete_player()
+## 8. Development Progress
 
-Delete an individual player.
+### Completed
+- Project architecture planning.
+- Frontend and backend separation.
+- Flet frontend environment setup.
+- FastAPI backend setup.
+- Player creation schemas.
+- Player update schemas.
+- JSON storage implementation.
+- Player registration.
+- Retrieve all players.
+- Retrieve player by ID.
+- Update player information.
+- Delete player by ID.
+- Delete all players.
+- CRUD testing using Swagger UI.
 
-Delete
+### Next Development Phase: Frontend Integration
 
-delete_all_players()
+The next milestone is connecting Flet to FastAPI.
 
-Delete all registered players.
+Planned tasks:
 
-5. Validation and Data Integrity
+1. Establish communication between Flet and FastAPI.
+2. Retrieve and display registered players.
+3. Build the player registration interface.
+4. Implement player editing.
+5. Implement individual player deletion.
+6. Implement delete-all confirmation.
+7. Improve dashboard design and user experience.
 
-Pydantic is used to validate player information, including names, age, jersey numbers, positions, and player roles.
+## 9. Future Development
 
-Additional business rules include:
+Once frontend and backend integration is complete, the project will progress towards:
 
-Automatic generation of unique player IDs.
+- SQLite database integration.
+- SQLAlchemy ORM.
+- Improved error handling.
+- Player search and filtering.
+- Team management.
+- Player statistics.
+- Coach-friendly dashboard.
+- Improved application security.
 
-Prevention of duplicate jersey numbers.
+## 10. Project Vision
 
-Partial player updates using model_dump(exclude_unset=True).
+The Players Management System is intended to become a practical software solution for local football coaches.
 
-JSON storage error handling.
+The project also serves as a full-stack software engineering learning project, demonstrating frontend development, backend development, REST API architecture, data validation, CRUD operations and database integration.
 
-6. Next Development Phase
+**Developer:** Mohapi Mofokeng
 
-The next phase will focus on:
-
-Connecting the service functions to FastAPI endpoints through the players router.
-
-Implementing HTTP error handling using HTTPException.
-
-Testing the API using Swagger UI (/docs).
-
-Connecting the Flet frontend to the FastAPI backend.
-
-Testing the complete application.
-
-Introducing SQLite and SQLAlchemy for database management.
-
-Project Vision
-
-The long-term goal is to develop a practical player management solution that local football coaches can use to register, organise, and manage their teams.
-
-Developer: Mohapi Mofokeng
-Project: Players Management System
+**Project:** Players Management System

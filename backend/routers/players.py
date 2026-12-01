@@ -4,7 +4,9 @@ from services.player_service import (
     create_player,
     get_all_players,
     get_player_by_id,
-    edit_player
+    edit_player,
+    delete_player,
+    delete_all
 ) 
                                 
 
@@ -75,3 +77,24 @@ def update_player(player_id:int, player_data:Player_Update):
             detail=str(error)
         )
             
+@router.delete("/{player_id}")
+def delete_player_single(player_id:int):
+    
+    try:
+        return delete_player(player_id)
+    
+    except ValueError as error:
+        raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=str(error)
+        )
+@router.delete("/")
+def delete_all_players_route():
+    try:
+        return delete_all()
+    
+    except ValueError as error:
+        raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail=str(error)
+        )
