@@ -1,5 +1,5 @@
 import flet as ft
-
+from datetime import date
 
 
 def dashboard_page():
@@ -41,6 +41,46 @@ def dashboard_page():
             bgcolor = ft.Colors.BLUE_GREY_50,   
             expand=True
         )
+    welcome_section = ft.Container(
+        content=ft.Row(
+            controls=[
+                ft.Column(
+                    controls=[
+                        ft.Text(
+                            "Wellcome back Coach!",
+                            size=27,
+                            weight=ft.FontWeight.BOLD
+                        ),
+                        ft.Text(
+                            "Manage your team and keep track of your players",
+                            size=15,
+                            color=ft.Colors.GREY_600
+                        )
+                    ],
+                    spacing=5,
+                    expand=True
+                ),
+                ft.Container(
+                    content=ft.Row(
+                        controls=[
+                            ft.Icon(ft.Icons.CALENDAR_MONTH),
+                            ft.Text(date.today().strftime("%d %B %Y"))
+                        ],
+                        spacing=8
+                    ),
+                    padding=12,
+                    border_radius=10,
+                    bgcolor=ft.Colors.BLUE_GREY_50
+                    
+                )
+            ],
+            alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
+            vertical_alignment = ft.CrossAxisAlignment.CENTER 
+        ),
+        padding=20,
+        border_radius=12,
+        bgcolor=ft.Colors.BLUE_50
+    )
     
     # Card Summary
     
@@ -89,13 +129,14 @@ def dashboard_page():
     
     return ft.Container(
         content=ft.Column(
-            controls=[
-                header,
-                ft.Divider(),
-                cards
+        controls=[
+               header,
+                cards,
+                welcome_section,
         ],
-        spacing = 20
-    ),
-    padding = 25,
-    expand=True
+        ),
+        padding=25,
+        expand=True
+        
+    
 )
