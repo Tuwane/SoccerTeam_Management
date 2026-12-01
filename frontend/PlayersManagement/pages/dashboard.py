@@ -44,7 +44,7 @@ def dashboard_page():
     
     # Card Summary
     
-    cards = ft.Row(
+    """cards = ft.Row(
     controls=[
         summary_card("Total Players", 85, ft.Icons.GROUP),
         summary_card("Active Players", 72, ft.Icons.PERSON),
@@ -53,7 +53,39 @@ def dashboard_page():
          ft.Icons.PENDING_ACTIONS)
     ],
     spacing = 15
-    )
+    )"""
+    
+    cards = ft.ResponsiveRow(
+    controls=[
+        ft.Container(
+            content=summary_card(
+                "Total Players", 85, ft.Icons.GROUP
+            ),
+            col={"xs": 12, "sm": 6, "md": 3}
+        ),
+        ft.Container(
+            content=summary_card(
+                "Active Players", 72, ft.Icons.PERSON
+            ),
+            col={"xs": 12, "sm": 6, "md": 3}
+        ),
+        ft.Container(
+            content=summary_card(
+                "Teams", 4, ft.Icons.GROUPS
+            ),
+            col={"xs": 12, "sm": 6, "md": 3}
+        ),
+        ft.Container(
+            content=summary_card(
+                "Pending Registrations", 13,
+                ft.Icons.PENDING_ACTIONS
+            ),
+            col={"xs": 12, "sm": 6, "md": 3}
+        )
+    ],
+    spacing=15,
+    run_spacing=15
+)
     
     return ft.Container(
         content=ft.Column(
