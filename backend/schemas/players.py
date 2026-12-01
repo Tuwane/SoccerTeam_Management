@@ -25,11 +25,11 @@ class Player_Role(str, Enum):
     
 #---------BaseModel for player Reg-
 class Player_Create(BaseModel):
-    first_name : str = Field(min_length=8,max_length=30)
+    first_name : str = Field(min_length=2,max_length=30)
     middle_name : str  | None = None
-    last_name : str = Field(min_length=8,max_length=30)
+    last_name : str = Field(min_length=3,max_length=30)
     nick_name : str  | None = None
-    age:int = Field(ge = 8, le=50)
+    age:int = Field(ge = 2, le=50)
     jersey_number : int= Field(ge = 1 , le=99)
     position : Position
     player_role : Player_Role

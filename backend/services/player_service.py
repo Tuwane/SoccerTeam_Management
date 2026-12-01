@@ -125,7 +125,7 @@ def edit_player(player_id:int, player_data:Player_Update):
                 exclude_unset=True
             )
             
-            
+
             if "jersey_number" in update_ply:
                 
                 if is_jersey_number_taken(
@@ -141,7 +141,7 @@ def edit_player(player_id:int, player_data:Player_Update):
             save_players(players)
             
             return ply
-        raise ValueError(
+    raise ValueError(
             "Player not found"
         )
                 
