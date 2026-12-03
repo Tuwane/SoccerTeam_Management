@@ -21,26 +21,6 @@ def dashboard_page():
         spacing = 5
     )
     
-#card func
-    def summary_card(title,count,icon):
-        return ft.Container(
-            content=ft.Column(
-                controls=[
-                    ft.Icon(icon,size = 30),
-                    ft.Text(title, size=14),
-                    ft.Text(
-                        str(count),
-                        size=26,
-                        weight=ft.FontWeight.BOLD
-                    )
-                ],
-                spacing = 8
-            ),
-            padding = 20,
-            border_radius= 12,
-            bgcolor = ft.Colors.BLUE_GREY_50,   
-            expand=True
-        )
     welcome_section = ft.Container(
         content=ft.Row(
             controls=[
@@ -81,44 +61,99 @@ def dashboard_page():
         border_radius=12,
         bgcolor=ft.Colors.BLUE_50
     )
+    def summary_card(title, count, icon, color,light_color):
+
+        return ft.Container(
+        content=ft.Row(
+            controls=[
+                ft.Container(
+                    content=ft.Icon(
+                        icon,
+                        size=30,
+                        color=color
+                    ),
+                    padding=15,
+                    bgcolor=light_color,
+                    border_radius=13
+                ),
+
+                ft.Column(
+                    controls=[
+                        ft.Text(
+                            title,
+                            size=14,
+                            color=ft.Colors.GREY_600
+                        ),
+
+                        ft.Text(
+                            str(count),
+                            size=28,
+                            weight=ft.FontWeight.BOLD
+                        )
+                    ],
+                    spacing=5,
+                    expand=True
+                )
+            ],
+            vertical_alignment=ft.CrossAxisAlignment.CENTER,
+            spacing=15
+        ),
+
+        padding=20,
+        bgcolor=ft.Colors.WHITE,
+        border=ft.Border.all(
+            1,
+            ft.Colors.GREY_200
+        ),
+        border_radius=15,
+        height=115,
+        shadow=ft.BoxShadow(
+            blur_radius=5,
+            color=ft.Colors.BLACK_12,
+            offset=ft.Offset(0, 2)
+        )
+    )
     
     # Card Summary
-    
-    """cards = ft.Row(
-    controls=[
-        summary_card("Total Players", 85, ft.Icons.GROUP),
-        summary_card("Active Players", 72, ft.Icons.PERSON),
-        summary_card("Teams", 4 , ft.Icons.GROUP),
-        summary_card("Pending Registrations", 13,
-         ft.Icons.PENDING_ACTIONS)
-    ],
-    spacing = 15
-    )"""
     
     cards = ft.ResponsiveRow(
     controls=[
         ft.Container(
             content=summary_card(
-                "Total Players", 85, ft.Icons.GROUP
+                "Total Players",
+                85, 
+                ft.Icons.GROUP,
+                ft.Colors.BLUE,
+                ft.Colors.BLUE_50
             ),
             col={"xs": 12, "sm": 6, "md": 3}
         ),
         ft.Container(
             content=summary_card(
-                "Active Players", 72, ft.Icons.PERSON
+                "Active Players", 
+                72, 
+                ft.Icons.PERSON,
+                ft.Colors.GREEN,
+                ft.Colors.GREEN_50
             ),
             col={"xs": 12, "sm": 6, "md": 3}
         ),
         ft.Container(
             content=summary_card(
-                "Teams", 4, ft.Icons.GROUPS
+                "Teams", 
+                4, 
+                ft.Icons.GROUPS,
+                ft.Colors.ORANGE,
+                ft.Colors.ORANGE_50
             ),
             col={"xs": 12, "sm": 6, "md": 3}
         ),
         ft.Container(
             content=summary_card(
                 "Pending Registrations", 13,
-                ft.Icons.PENDING_ACTIONS
+                ft.Icons.PENDING_ACTIONS,
+                ft.Colors.RED,
+                ft.Colors.RED_50
             ),
             col={"xs": 12, "sm": 6, "md": 3}
         )

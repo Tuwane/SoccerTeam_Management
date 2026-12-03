@@ -3,10 +3,15 @@ from pathlib import Path
 
 
 import flet as ft
-from pages.dashboard import dashboard_page
+
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.append(str(PROJECT_ROOT))
+sys.path.insert(0,str(PROJECT_ROOT))
+
+from pages.dashboard import dashboard_page
+from pages.players import players_page
+
+
 
 def main(page:ft.Page):
     
@@ -19,15 +24,15 @@ def main(page:ft.Page):
         expand=True
     )
     
+    
     def open_dashboard(e):
         content_area.content = dashboard_page()
         page.update
         
     def open_player(e):
-        content_area.content = ft.Text(
-            "Player page - Coming Soon ",
-            size=25
-        )
+        content_area.content = players_page(page)
+        page.update
+        
         page.update()
         
     sidebar= ft.Container(
@@ -56,9 +61,9 @@ def main(page:ft.Page):
                     on_click=open_dashboard
                 ),
                 ft.Button(
-                    "Dashboard",
-                    icon=ft.Icons.DASHBOARD,
-                    on_click=open_dashboard
+                    "Players Management",
+                    icon=ft.Icons.GROUP,
+                    on_click=open_player
                 )
             ],
             spacing=15
