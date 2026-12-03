@@ -1,6 +1,7 @@
 import flet as ft
 
 from components.player_search import player_search
+from components.player_table import player_table
 
 def players_page(page:ft.Page):
     page_header=ft.Row(
@@ -56,7 +57,8 @@ def players_page(page:ft.Page):
         controls=[
             page_header,
             staticstics_row,
-            player_search()
+            player_search(),
+            player_table()
         ] 
         )
     )
