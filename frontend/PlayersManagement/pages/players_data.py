@@ -2,8 +2,23 @@ import flet as ft
 
 from components.player_search import player_search
 from components.player_table import player_table
+from services.player_api import get_players
 
 def players_page(page:ft.Page):
+    
+    players = get_players()
+    
+    #calculate the length here
+    total_players = len(players)
+    
+    active_players = sum(
+        1 for player in players
+        if player.get("is_active") is True
+        )
+    
+    
+    inactive_players = total_players - active_players
+    
     page_header=ft.Row(
         controls=[
             ft.Text(
@@ -25,14 +40,14 @@ def players_page(page:ft.Page):
         controls=[
             player_staticstics(
                 "Totla Players",
-                85, 
+                total_players, 
                 ft.Icons.GROUP,
                 ft.Colors.BLUE,
                 ft.Colors.BLUE_50
             ),
             player_staticstics(
                 "Active Players", 
-                72, 
+                active_players, 
                 ft.Icons.CHECK_CIRCLE,
                 ft.Colors.GREEN,
                 ft.Colors.GREEN_50
@@ -40,7 +55,7 @@ def players_page(page:ft.Page):
             ),
             player_staticstics(
                 "Inactive Players", 
-                13, 
+                inactive_players, 
                 ft.Icons.PERSON_OFF,
                 ft.Colors.RED,
                 ft.Colors.RED_50
@@ -58,7 +73,7 @@ def players_page(page:ft.Page):
             page_header,
             staticstics_row,
             player_search(),
-            player_table()
+            player_table(players)
         ] 
         )
     )

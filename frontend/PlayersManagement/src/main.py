@@ -9,8 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(PROJECT_ROOT))
 
 from pages.dashboard import dashboard_page
-from pages.players import players_page
-
+from pages.players_data import players_page
 
 
 def main(page:ft.Page):

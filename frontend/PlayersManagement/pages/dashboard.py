@@ -1,8 +1,17 @@
 import flet as ft
 from datetime import date
+from services.player_api import get_players
 
 
 def dashboard_page():
+    players = get_players()
+    
+    total_players = len(players)
+    
+    active_players = sum(
+        1 for player in players
+        if player.get("is_active") is True
+    )
     #heaing here
     header = ft.Column(
         controls=[
@@ -121,7 +130,7 @@ def dashboard_page():
         ft.Container(
             content=summary_card(
                 "Total Players",
-                85, 
+                total_players, 
                 ft.Icons.GROUP,
                 ft.Colors.BLUE,
                 ft.Colors.BLUE_50
@@ -131,7 +140,7 @@ def dashboard_page():
         ft.Container(
             content=summary_card(
                 "Active Players", 
-                72, 
+                active_players, 
                 ft.Icons.PERSON,
                 ft.Colors.GREEN,
                 ft.Colors.GREEN_50
@@ -141,7 +150,7 @@ def dashboard_page():
         ft.Container(
             content=summary_card(
                 "Teams", 
-                4, 
+                1, 
                 ft.Icons.GROUPS,
                 ft.Colors.ORANGE,
                 ft.Colors.ORANGE_50
