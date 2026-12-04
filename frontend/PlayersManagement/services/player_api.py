@@ -26,7 +26,28 @@ def get_players():
         return []
     
     
+def register_player(player_data:dict):
     
+    try:
+        res = httpx.post(
+            f"{BASE_URL}/players/",
+            json=player_data,
+            timeout=10
+        )
+        res.raise_for_status()
+        
+        print("Status Code: ", res.status_code)
+        
+        return res.json()
+    
+    except httpx.HTTPStatusError as error:
+        print("API error request", response.status_code)
+        print(f"Connection Detail:",error.response.text)
+        return None
+    
+    except httpx.RequestError as error:
+        print(f"Connection error:",error)
+        return None
     
     #Temp Test
     
@@ -34,6 +55,13 @@ if __name__=="__main__":
     
     players = get_players()
     print("\nPlayers status")
+    
+    
+    #part of testing
+    #result = register_player(new_player)
+    
+    print("\nRegistration result:")
+    #print(result)
     
     for p in players:
         print(p)

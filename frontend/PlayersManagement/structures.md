@@ -132,3 +132,69 @@ Mapping
                   |
                   v
            FLET INTERFACE
+
+
+
+           Communiction Flow
+
+Flet Frontend
+     |
+     | 1. User fills in registration form
+     |
+     v
+Register Player Button
+     |
+     | 2. HTTPX POST request
+     |
+     v
+FastAPI Backend
+     |
+     | 3. Validate Player_Create schema
+     |
+     v
+Player Service
+     |
+     | 4. Save player
+     |
+     v
+players.json
+
+Reg Structure
+
+       REGISTER NEW PLAYER
+  ─────────────────────────────
+
+       PERSONAL INFORMATION
+
+  First Name       Middle Name
+  Last Name        Nickname
+  Age
+
+       FOOTBALL INFORMATION
+
+  Jersey Number    Position
+  Playing Role
+
+  ─────────────────────────────
+       [Cancel] [Register Player]
+
+
+       reg player structure
+
+                 REGISTER NEW PLAYER
+  ───────────────────────────────────
+
+       PERSONAL INFORMATION
+
+  First Name          Middle Name
+  Last Name           Nickname
+  Age
+
+       FOOTBALL INFORMATION
+
+  Jersey Number       Position
+  Playing Role
+
+  ───────────────────────────────────
+
+          Cancel       Register Player
