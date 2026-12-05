@@ -243,3 +243,34 @@ page structure is ready.
 **Project note:** This document records the current plan and progress.
 Planned features are not represented as completed functionality until
 they have been implemented and tested.
+
+
+| Documentation section | Update |
+|---|---|
+| Project overview | Updated frontend/backend architecture |
+| Project structure | Added `player_forms.py` and current components |
+| Backend data model | Documented all player fields |
+| Players page | Updated current implementation |
+| Registration | Documented working POST integration |
+| Table | Documented live backend data |
+| Statistics | Documented automatic refresh |
+| Dialog | Documented automatic dismissal |
+| Development tracker | Updated completed and pending tasks |
+| Current checkpoint | Updated to flet067 |
+
+
+
+Current project progress
+Completed:
+- Dashboard and navigation.
+- Players page.
+- FastAPI integration.
+- Player registration.
+- Automatic table refresh.
+- Automatic statistics refresh.
+- Registration dialog dismissal.
+Still to develop:
+1. Edit Player (PATCH).
+2. Delete Player (DELETE).
+3. Search functionality.
+4. Improved error messages.
