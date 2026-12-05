@@ -29,16 +29,16 @@ def get_players():
 def register_player(player_data:dict):
     
     try:
-        res = httpx.post(
+        response = httpx.post(
             f"{BASE_URL}/players/",
             json=player_data,
             timeout=10
         )
-        res.raise_for_status()
+        response.raise_for_status()
         
-        print("Status Code: ", res.status_code)
+        print("Status Code: ", response.status_code)
         
-        return res.json()
+        return response.json()
     
     except httpx.HTTPStatusError as error:
         print("API error request", response.status_code)

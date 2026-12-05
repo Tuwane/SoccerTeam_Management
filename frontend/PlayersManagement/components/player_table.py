@@ -6,7 +6,7 @@ def player_table(players):
     rows=[]
     for player in players:
         
-        full_name = " ".join(
+        full_name = " ". join(
             name for name in [
                 player.get("first_name", ""),
                 player.get("middle_name", ""),

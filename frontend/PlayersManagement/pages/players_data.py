@@ -2,23 +2,101 @@ import flet as ft
 
 from components.player_search import player_search
 from components.player_table import player_table
-from services.player_api import get_players
+from services.player_api import (
+    get_players,
+    register_player)
+from components.player_forms import player_form
 
 def players_page(page:ft.Page):
     
     players = get_players()
     
-    #calculate the length here
-    total_players = len(players)
+    #Container for table
+    #thn call table on return
+    table_container = ft.Container(
+        content=player_table(players)
+    )
     
-    active_players = sum(
-        1 for player in players
-        if player.get("is_active") is True
+    statistics_container = ft.Container()
+    
+    #refresh here after reg
+    def update_statistics(players, refresh=False):
+        total_players = len(players)
+        
+        active_players = sum(
+            1 for player in players
+            if player.get("is_active") is True
         )
+        inactive_players = total_players - active_players
+        
+        statistics_container.content = ft.Row(
+                controls=[
+                    player_staticstics(
+                        "Totla Players",
+                        total_players, 
+                        ft.Icons.GROUP,
+                        ft.Colors.BLUE,
+                        ft.Colors.BLUE_50
+                    ),
+                    player_staticstics(
+                        "Active Players", 
+                        active_players, 
+                        ft.Icons.CHECK_CIRCLE,
+                        ft.Colors.GREEN,
+                        ft.Colors.GREEN_50
+                         
+                    ),
+                    player_staticstics(
+                        "Inactive Players", 
+                        inactive_players, 
+                        ft.Icons.PERSON_OFF,
+                        ft.Colors.RED,
+                        ft.Colors.RED_50
+                    )
+                ],
+                spacing=15
+            )
+        if refresh:
+            statistics_container.update()
+                
+            #updating here
+                    
+    
+    #reg handler
+    def register_player_hadler(player_data):
+        result= register_player(player_data)
+        
+        if result:
+            print("Player registered successfully!")
+            print(result)
+            
+            updated_players = get_players()
+            
+            table_container.content = player_table(updated_players)
+            table_container.update()
+            
+            update_statistics(updated_players)
+            page.pop_dialog()
+        else:
+            print("Player registration failed")
+            
+            
+            #registration form open dialog
+    def open_registration_form():
+        dialog=ft.AlertDialog(
+            modal=False,
+            title=ft.Text("Register New Player"),
+            content=player_form(
+                on_register=register_player_hadler
+            )
+            
+        )
+        page.show_dialog(dialog)
+        
     
     
-    inactive_players = total_players - active_players
     
+        
     page_header=ft.Row(
         controls=[
             ft.Text(
@@ -29,41 +107,16 @@ def players_page(page:ft.Page):
             ft.Button(
                 content="Register Player",
                 icon = ft.Icons.PERSON_ADD,
-                on_click=lambda ee:print("Register Player cliked")
+                on_click=lambda ee:open_registration_form()
             )
             
         ],
         alignment=ft.MainAxisAlignment.SPACE_BETWEEN
     )
     
-    staticstics_row = ft.Row(
-        controls=[
-            player_staticstics(
-                "Totla Players",
-                total_players, 
-                ft.Icons.GROUP,
-                ft.Colors.BLUE,
-                ft.Colors.BLUE_50
-            ),
-            player_staticstics(
-                "Active Players", 
-                active_players, 
-                ft.Icons.CHECK_CIRCLE,
-                ft.Colors.GREEN,
-                ft.Colors.GREEN_50
-                 
-            ),
-            player_staticstics(
-                "Inactive Players", 
-                inactive_players, 
-                ft.Icons.PERSON_OFF,
-                ft.Colors.RED,
-                ft.Colors.RED_50
-            )
-        ],
-        spacing=15
-    )
     
+    update_statistics(players)
+                
     return ft.Container(
         
         expand=True,
@@ -71,10 +124,12 @@ def players_page(page:ft.Page):
         content=ft.Column(
         controls=[
             page_header,
-            staticstics_row,
+            statistics_container,
             player_search(),
-            player_table(players)
-        ] 
+            table_container
+        ],
+        expand=True,
+        scroll=ft.ScrollMode.AUTO 
         )
     )
     
