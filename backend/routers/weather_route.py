@@ -25,11 +25,14 @@ def decode_weather_code(val:int ) ->str:
     return "Cloudy"
 
 @router.get("/")
-def get_live_weather(city:str="Vereeniging",
-    lat: float=-26.6731, lon:float=27.9261):
+def get_live_weather(
+    city:str="Vereeniging",
+    lat: float=-26.6731, 
+    lon:float=27.9261):
     try:
         url= (
-            f"https://open-meteo.com"
+            #f"https://open-meteo.com"
+            f"https://api.open-meteo.com/v1/forecast"
             f"?latitude={lat}&longitude={lon}"
             f"&current=temperature_2m,weather_code"
         )
@@ -42,7 +45,7 @@ def get_live_weather(city:str="Vereeniging",
             "city":city,
             "temperature":round(current["temperature_2m"]),
             "condition":decode_weather_code(val),
-            "weather_value":val
+            "weather_value":val,
         }
         
     except Exception as er:
