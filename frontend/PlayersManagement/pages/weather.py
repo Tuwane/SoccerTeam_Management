@@ -4,9 +4,9 @@ import requests
 
 API_URL = [
     "http://127.0.0",
-    "http://192.168.56.1",
-    "http://192.168.18.29",
-    "http://192.168.137.2/weather/"
+    "http://192.168.137.2:9000/weather/",
+    "http://192.168.56",
+    "http://192.168.18",
 ]
 
 def weather_card(page:ft.Page,
@@ -60,7 +60,7 @@ def weather_card(page:ft.Page,
                 try:
                         
                     response =await asyncio.to_thread(
-                        requests.get, API_URL,
+                        requests.get, url,
                         params={"lat":lat,"lon":lon,"city": city },
                         timeout=11
                         
@@ -119,7 +119,7 @@ def weather_card(page:ft.Page,
             spacing=15
             
     ),
-        height=200,
+        height=185,
         padding=20,
         border_radius=13,
         bgcolor=ft.Colors.WHITE,
