@@ -28,8 +28,8 @@ def weather_card(page:ft.Page,
             )
     
     location = ft.Text(
-        "Meteo Weather update",
-        city,
+        
+        f"{city} Meteo Weather update",
         size=15,
         
         color=ft.Colors.GREY_600
@@ -109,7 +109,9 @@ def weather_card(page:ft.Page,
                     conditions
                 ],
                 spacing=3,
-                expand=True
+                
+                alignment=ft.MainAxisAlignment.CENTER,
+                
                 
             )
             ],
@@ -117,7 +119,7 @@ def weather_card(page:ft.Page,
             spacing=15
             
     ),
-        height=100,
+        height=200,
         padding=20,
         border_radius=13,
         bgcolor=ft.Colors.WHITE,
