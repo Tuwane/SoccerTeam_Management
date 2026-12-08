@@ -37,11 +37,11 @@ def get_live_weather(city:str="Vereeniging",
         response.raise_for_status()
         current= response.json()["current"]
         
-        val = current["weather_value"]
+        val = current["weather_code"]
         return{
             "city":city,
             "temperature":round(current["temperature_2m"]),
-            "conditin":decode_weather_code(val),
+            "condition":decode_weather_code(val),
             "weather_value":val
         }
         
