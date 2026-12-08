@@ -4,8 +4,8 @@ import requests
 
 API_URL = [
     "http://127.0.0",
-    "http://192.168.56.1"
-    "http://192.168.18.29"
+    "http://192.168.56.1",
+    "http://192.168.18.29",
     "http://192.168.137.1"
 ]
 
@@ -14,7 +14,7 @@ def weather_card(page:ft.Page,
                  lat=-26.6731,
                  lon = 27.9261):
     
-    teperature = ft.Text(
+    temperature = ft.Text(
         "--\u00B0C",
         size = 26,
         weight=ft.FontWeight.BOLD
@@ -61,13 +61,16 @@ def weather_card(page:ft.Page,
                         
                     response =await asyncio.to_thread(
                         requests.get, API_URL,
+                        params={"lat":lat,"lon":lon,"city": city },
                         timeout=11
+                        
+                        
                     )
                     response.raise_for_status()
                     data = response.json()
         
                     location.value = data["city"]
-                    teperature.value =f"{data['temperature']}\u00b0C"
+                    temperature.value =f"{data['temperature']}\u00b0C"
                     conditions.value = data["condition"]
         
                     icon, color = get_icon_style(data["weather_value"])
@@ -102,7 +105,7 @@ def weather_card(page:ft.Page,
             ft.Column(
                 controls=[
                     location,
-                    teperature,
+                    temperature,
                     conditions
                 ],
                 spacing=3,
@@ -114,7 +117,7 @@ def weather_card(page:ft.Page,
             spacing=15
             
     ),
-        height=180,
+        height=100,
         padding=20,
         border_radius=13,
         bgcolor=ft.Colors.WHITE,

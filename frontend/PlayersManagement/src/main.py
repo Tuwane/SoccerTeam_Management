@@ -25,7 +25,7 @@ def main(page:ft.Page):
     
     
     def open_dashboard(e):
-        content_area.content = dashboard_page()
+        content_area.content = dashboard_page(page)
         page.update
         
     def open_player(e):
