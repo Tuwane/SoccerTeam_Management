@@ -1,9 +1,9 @@
 import flet as ft
 from datetime import date
 from services.player_api import get_players
+from pages.weather import weather_card 
 
-
-def dashboard_page():
+def dashboard_page(page:ft.Page):
     players = get_players()
     
     total_players = len(players)
@@ -147,6 +147,7 @@ def dashboard_page():
             ),
             col={"xs": 12, "sm": 6, "md": 3}
         ),
+        
         ft.Container(
             content=summary_card(
                 "Teams", 
@@ -171,12 +172,28 @@ def dashboard_page():
     run_spacing=15
 )
     
+    middle_row= ft.ResponsiveRow(
+        controls=[
+        ft.Container(
+            content=weather_card(page),
+            col={"xs":12,"md":7},
+            #height=200
+        ),
+        ft.Container(
+            content=welcome_section,
+            col={"xs":12,"md":5}
+        )
+        ],
+        spacing=15,
+        run_spacing=15
+    )
+    #connections here
     return ft.Container(
         content=ft.Column(
         controls=[
                header,
                 cards,
-                welcome_section,
+                middle_row
         ],
         ),
         padding=25,

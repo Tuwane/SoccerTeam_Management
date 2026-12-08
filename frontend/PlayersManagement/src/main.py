@@ -19,7 +19,7 @@ def main(page:ft.Page):
     page.window.width = 500
     
     content_area = ft.Container(
-        content=dashboard_page(),
+        content=dashboard_page(page),
         expand=True
     )
     
