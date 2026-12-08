@@ -6,7 +6,7 @@ API_URL = [
     "http://127.0.0",
     "http://192.168.56.1",
     "http://192.168.18.29",
-    "http://192.168.137.1"
+    "http://192.168.137.2/weather/"
 ]
 
 def weather_card(page:ft.Page,
