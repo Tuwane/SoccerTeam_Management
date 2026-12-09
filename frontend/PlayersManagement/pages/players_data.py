@@ -4,18 +4,50 @@ from components.player_search import player_search
 from components.player_table import player_table
 from services.player_api import (
     get_players,
-    register_player)
+    register_player,
+    update_player
+    )
 from components.player_forms import player_form
 
 def players_page(page:ft.Page):
     
     players = get_players()
-    def open_edit_form(player):
-        print("Selected player:",player)
+
+      
+    def update_player_handler(player_id, player_data):
+        result = update_player(player_id, player_data)
         
-        table_container = ft.Container(
-            content=player_table(players, open_edit_form)
+        if result:
+            print("player updated succefully")
+            
+            updated_players = get_players()
+            
+            table_container.content = player_table(
+                updated_players,
+                open_edit_form
+            )
+            table_container.update()
+            
+            update_statistics(updated_players, refresh=True)
+            
+            page.pop_dialog()
+        else:
+            print("Players update failed")
+        
+    
+    def open_edit_form(player):
+        dialog = ft.AlertDialog(
+            modal=False,
+            title=ft.Text(
+                "Edit Player"
+            ),
+            content=player_form(
+                on_register=update_player_handler,
+                player=player
+            )
         )
+        page.show_dialog(dialog)
+        
     #search the players
     def search_players(e):
         search_term = e.control.value.strip().lower()
@@ -32,14 +64,10 @@ def players_page(page:ft.Page):
             ]
             #Update the table
              
-        table_container.content = player_table(
-            filtered_players, 
-            open_edit_form
-            )
-        table_container.update()
-        
         if filtered_players:
-            table_container.content = player_table(filtered_players, open_edit_form)
+            table_container.content = player_table(
+                filtered_players,
+                open_edit_form)
         else:
             table_container.content = ft.Container(
                 content=ft.Text(
@@ -134,9 +162,8 @@ def players_page(page:ft.Page):
             
         )
         page.show_dialog(dialog)
-        
-    
-    
+
+  
     
         
     page_header=ft.Row(

@@ -273,3 +273,51 @@ edit_player()
   |
   v
 players.json
+
+
+     Register and Edit
+     one form two operation
+     _________________
+                  player_form()
+                  |
+          Is player supplied?
+             /         \
+           NO           YES
+           |             |
+      Registration    Editing
+           |             |
+          POST          PATCH
+
+
+          Editing work flow
+          _____________
+
+          PLAYER TABLE
+     |
+     | Click Edit
+     v
+open_edit_form(player)
+     |
+     v
+player_form(player=player)
+     |
+     v
+User changes information
+     |
+     v
+submit_player()
+     |
+     v
+update_player_handler(id, data)
+     |
+     v
+update_player() 
+     |
+     v
+FASTAPI PATCH
+     |
+     v
+get_players()
+     |
+     v
+Refresh table and statistics

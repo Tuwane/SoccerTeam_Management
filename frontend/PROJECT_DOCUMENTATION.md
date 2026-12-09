@@ -274,3 +274,177 @@ Still to develop:
 2. Delete Player (DELETE).
 3. Search functionality.
 4. Improved error messages.
+
+
+# PROJECT DOCUMENTATION UPDATE
+## Players Management System (flet067)
+
+### 1. Development Milestone: Player Editing Functionality
+
+The Players Management System now supports editing existing player records through the Flet frontend, with updates processed by the FastAPI backend.
+
+The editing functionality was implemented using a reusable player form that supports both player registration and player editing.
+
+### 2. Reusable Player Form
+
+The existing `player_form()` component was modified to accept an optional player parameter.
+
+```python
+def player_form(on_register, player=None):
+```
+
+The optional `player` parameter determines the form's operating mode:
+
+- When no player is supplied, the form operates in registration mode.
+- When an existing player is supplied, the form operates in editing mode.
+
+In editing mode, the form automatically populates the fields with the selected player's existing information.
+
+The form supports the following fields:
+
+- First name
+- Middle name
+- Last name
+- Nickname
+- Age
+- Jersey number
+- Position
+- Playing role
+
+The form button also changes dynamically between Register Player and Update Player.
+
+### 3. Edit Button and Callback Integration
+
+The player table's Edit button passes the selected player's dictionary to the editing callback.
+
+```python
+ft.IconButton(
+    icon=ft.Icons.EDIT,
+    tooltip="Edit",
+    on_click=lambda e, p=player: on_edit(p)
+)
+```
+
+The `open_edit_form(player)` function receives the selected player and opens the reusable form with the existing information populated.
+
+### 4. Update Handler
+
+A dedicated `update_player_handler()` function was introduced in `players_data.py`.
+
+Its responsibilities include:
+
+1. Receiving the player's ID and updated information.
+2. Calling the `update_player()` service.
+3. Sending the update request to the FastAPI backend.
+4. Retrieving the updated player records.
+5. Refreshing the player table.
+6. Updating dashboard statistics.
+7. Closing the editing dialog after a successful update.
+
+### 5. API Integration
+
+The frontend uses HTTPX to communicate with the FastAPI backend.
+
+The existing PATCH service sends the player's ID and updated information to the backend.
+
+```python
+def update_player(player_id: int, player_data: dict):
+    response = httpx.patch(
+        f"{BASE_URL}/players/{player_id}",
+        json=player_data,
+        timeout=14
+    )
+```
+
+The backend processes the request and updates the corresponding player record in JSON storage.
+
+### 6. Validation and Error Handling
+
+During testing, the editing form encountered a `NoneType` error when processing an empty nickname.
+
+This was addressed using safe string handling:
+
+```python
+"nick_name": (nick_name.value or "").strip() or None
+```
+
+This allows players to have optional nicknames without causing an application error.
+
+The existing backend jersey-number validation was also tested through the frontend.
+
+When a player attempts to use a jersey number already assigned to another player, the backend rejects the update.
+
+### 7. Testing Results
+
+The following editing scenarios were tested:
+
+| Test Scenario | Result |
+|---|---|
+| Edit player's first name | Successful |
+| Edit player's surname | Successful |
+| Change jersey number | Successful |
+| Assign an already-used jersey number | Correctly rejected |
+| Change player's position | Successful |
+| Edit player with an empty nickname | Successful |
+| Refresh player table after editing | Successful |
+| Retrieve updated player information | Successful |
+
+The application received HTTP 200 responses for successful update requests.
+
+### 8. Current CRUD Implementation
+
+The Players Management System now implements the four fundamental CRUD operations:
+
+| CRUD Operation | HTTP Method | Functionality |
+|---|---|---|
+| Create | POST | Register new players |
+| Read | GET | Retrieve player records |
+| Update | PATCH | Edit existing player records |
+| Delete | DELETE | Remove player records |
+
+### 9. Current Technology Stack
+
+**Frontend**
+- Python
+- Flet 1.1.4
+
+**Backend**
+- Python
+- FastAPI
+- Pydantic
+
+**Communication**
+- HTTPX
+- HTTP REST API
+- JSON request and response handling
+
+**Data Storage**
+- JSON file storage
+
+**Development Environment**
+- Windows 11
+- Visual Studio Code / Terminal
+- Separate frontend and backend applications
+- Local network communication
+
+### 10. Next Development Objectives
+
+The next development stage will focus on:
+
+1. Improving user feedback after successful and unsuccessful editing operations.
+2. Reviewing and testing the DELETE functionality through the frontend.
+3. Replacing the hard-coded Teams dashboard statistic with dynamic data.
+4. Improving the overall user interface and user experience.
+5. Conducting practical testing with external users.
+6. Reviewing application security and API protection.
+7. Preparing project documentation and demonstration materials.
+
+### 11. Development Summary
+
+The successful implementation of the editing functionality represents an important milestone in the Players Management System.
+
+The frontend and backend now communicate successfully to create, retrieve, update and delete player records.
+
+The project demonstrates practical application of reusable components, callback functions, REST API communication, HTTP methods, backend validation, exception handling and frontend state refreshing.
+
+The application is progressing from an initial development exercise towards a practical player management solution.
