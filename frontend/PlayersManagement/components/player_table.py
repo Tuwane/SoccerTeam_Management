@@ -1,6 +1,6 @@
 import flet as ft
 
-def player_table(players, on_edit):
+def player_table(players, on_edit, on_delete):
     
     #--------backend communicate with fronend here--
     rows=[]
@@ -39,7 +39,9 @@ ft.DataCell(
             ),
             ft.IconButton(
                 icon=ft.Icons.DELETE,
-                tooltip="DELETE"
+                tooltip="DELETE",
+                on_click=lambda e, p=player: on_delete(p),
+                bgcolor = ft.Colors.RED_500
             )
         ],
         spacing = 5

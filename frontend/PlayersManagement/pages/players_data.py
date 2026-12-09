@@ -5,14 +5,35 @@ from components.player_table import player_table
 from services.player_api import (
     get_players,
     register_player,
-    update_player
+    update_player,
+    delete_player
     )
 from components.player_forms import player_form
 
 def players_page(page:ft.Page):
     
     players = get_players()
-
+    #receive selected player 
+    def delete_player_handler(player):
+        result = delete_player(player["id"])
+        if result:
+            print("Player deleted successfully!")
+            
+            updated_players = get_players()
+            
+            table_container.content = player_table(
+                updated_players,
+                open_edit_form,
+                confirm_delete
+            )
+            
+            table_container.update()
+            
+            update_statistics(updated_players, refresh=True)
+            
+            page.pop_dialog()
+        else:
+            print("Player deletin failed!")
       
     def update_player_handler(player_id, player_data):
         result = update_player(player_id, player_data)
@@ -24,7 +45,8 @@ def players_page(page:ft.Page):
             
             table_container.content = player_table(
                 updated_players,
-                open_edit_form
+                open_edit_form,
+                confirm_delete
             )
             table_container.update()
             
@@ -47,16 +69,44 @@ def players_page(page:ft.Page):
             )
         )
         page.show_dialog(dialog)
+  
+    def confirm_delete(player):
+        dialog = ft.AlertDialog(
+            modal = True,
+            title= ft.Text(
+                "Confirm Deletin"
+            ),
+            content=ft.Text(
+                f"Are you sure you want to delete "
+                f"{player['first_name']} {player['last_name']}?"
+                
+            ),
+            actions=[
+                ft.TextButton(
+                    "Cancel",
+                    on_click=lambda e: page.pop_dialog()
+                ),
+                ft.Button(
+                    "Delete",
+                    icon=ft.Icons.DELETE,
+                    bgcolor=ft.Colors.RED_500,
+                    color=ft.Colors.WHITE,
+                    on_click=lambda e: delete_player_handler(player)
+                )
+            ]
+        )
         
+        page.show_dialog(dialog)
+          
     #search the players
     def search_players(e):
         search_term = e.control.value.strip().lower()
         
         if not search_term:
-            filtered_players = players
+            current_players = get_players()
         else:
             filtered_players = [
-                player for player in players
+                player for player in current_players
                 if search_term in player.get("first_name", "").lower()
                 or search_term in player.get("last_name", "").lower()
                 #fix nickname here to work
@@ -67,7 +117,9 @@ def players_page(page:ft.Page):
         if filtered_players:
             table_container.content = player_table(
                 filtered_players,
-                open_edit_form)
+                open_edit_form,
+                confirm_delete
+                )
         else:
             table_container.content = ft.Container(
                 content=ft.Text(
@@ -84,7 +136,10 @@ def players_page(page:ft.Page):
     #thn call table on return
     #retrive all the players and dis
     table_container = ft.Container(
-        content=player_table(players, open_edit_form)
+        content=player_table(players,
+                             open_edit_form,
+                             confirm_delete
+                             )
     )
     
     statistics_container = ft.Container()
@@ -142,10 +197,14 @@ def players_page(page:ft.Page):
             
             updated_players = get_players()
             
-            table_container.content = player_table(updated_players, open_edit_form)
+            table_container.content = player_table(
+                updated_players, 
+                open_edit_form,
+                confirm_delete
+                )
             table_container.update()
             
-            update_statistics(updated_players)
+            update_statistics(updated_players, refresh=True)
             page.pop_dialog()
         else:
             print("Player registration failed")

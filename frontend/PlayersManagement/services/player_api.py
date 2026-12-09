@@ -65,7 +65,24 @@ def update_player(player_id:int, player_data:dict):
         print(f"Connection error: {er}")
         return None
     #Temp Test
-    
+
+def delete_player(player_id:int):
+    try:
+        response = httpx.delete(
+            f"{BASE_URL}/players/{player_id}",
+            timeout=15
+        )
+        
+        response.raise_for_status()
+        
+        return response.json()
+    except httpx.HTTPStatusError as er:
+        print(f"API error: {er.response}")
+        return None
+
+    except httpx.RequestError as er:
+        print(f"Connection error: {er}")
+        return None
 if __name__=="__main__":
     
     players = get_players()
