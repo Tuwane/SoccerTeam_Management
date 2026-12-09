@@ -1,6 +1,6 @@
 import flet as ft
-
-def player_search():
+#---we pass fun to onother fun"Callback"
+def player_search(on_search):
     return ft.Container(
         padding=15,
         bgcolor=ft.Colors.WHITE,
@@ -24,7 +24,8 @@ content=ft.Column(
                 side=ft.BorderSide(
                 color=ft.Colors.GREY_300
                 )
-            )
+            ),
+                on_change = on_search
         )
     ],
             spacing = 12

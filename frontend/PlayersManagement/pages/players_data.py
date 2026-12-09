@@ -11,15 +11,33 @@ def players_page(page:ft.Page):
     
     players = get_players()
     
+    #search the players
+    def search_players(e):
+        search_term = e.control.value.strip().lower()
+        
+        if not search_term:
+            filtered_players = players
+        else:
+            filtered_players = [
+                player for player in players
+                if search_term in player.get("first_name", "").lower()
+                or search_term in player.get("last_name", "").lower()
+                #fix nickname here to work
+                or search_term in str(player.get("jersey_number", ""))
+            ]
+            #Update the table 
+        table_container.content = player_table(filtered_players)
+        table_container.update()
     #Container for table
     #thn call table on return
+    #retrive all the players and dis
     table_container = ft.Container(
         content=player_table(players)
     )
     
     statistics_container = ft.Container()
     
-    #refresh here after reg
+    #refresh here after registration part
     def update_statistics(players, refresh=False):
         total_players = len(players)
         
@@ -125,7 +143,7 @@ def players_page(page:ft.Page):
         controls=[
             page_header,
             statistics_container,
-            player_search(),
+            player_search(on_search=search_players),
             table_container
         ],
         expand=True,

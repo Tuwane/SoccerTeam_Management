@@ -198,3 +198,32 @@ Reg Structure
   ───────────────────────────────────
 
           Cancel       Register Player
+
+
+          Search tech
+          ____________
+             USER
+          |
+          v
+    Search TextField
+          |
+          v
+      on_change
+          |
+          v
+     Search Handler
+          |
+          v
+    player_api.py
+          |
+          v
+       FastAPI
+          |
+          v
+     players.json
+          |
+          v
+    Filtered Results
+          |
+          v
+     Player Table

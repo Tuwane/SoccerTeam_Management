@@ -132,3 +132,5 @@ def weather_card(page:ft.Page,
         )
         
     )
+    
+    
