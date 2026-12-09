@@ -49,6 +49,21 @@ def register_player(player_data:dict):
         print(f"Connection error:",error)
         return None
     
+def update_player(player_id:int, player_data:dict):
+    try:
+        response = httpx.patch(
+            f"{BASE_URL}/players/{player_id}",
+            json=player_data,
+            timeout=14
+        )
+        response.raise_for_status()
+        return response.json()
+    except httpx.HTTPStatusError as er:
+        print(f"API error: {er.response.text}")
+        return None
+    except httpx.RequestError as er:
+        print(f"Connection error: {er}")
+        return None
     #Temp Test
     
 if __name__=="__main__":

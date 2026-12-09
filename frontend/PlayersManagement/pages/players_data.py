@@ -10,7 +10,12 @@ from components.player_forms import player_form
 def players_page(page:ft.Page):
     
     players = get_players()
-    
+    def open_edit_form(player):
+        print("Selected player:",player)
+        
+        table_container = ft.Container(
+            content=player_table(players, open_edit_form)
+        )
     #search the players
     def search_players(e):
         search_term = e.control.value.strip().lower()
@@ -25,14 +30,33 @@ def players_page(page:ft.Page):
                 #fix nickname here to work
                 or search_term in str(player.get("jersey_number", ""))
             ]
-            #Update the table 
-        table_container.content = player_table(filtered_players)
+            #Update the table
+             
+        table_container.content = player_table(
+            filtered_players, 
+            open_edit_form
+            )
+        table_container.update()
+        
+        if filtered_players:
+            table_container.content = player_table(filtered_players, open_edit_form)
+        else:
+            table_container.content = ft.Container(
+                content=ft.Text(
+                    "No players found",
+                    size=17,
+                    color=ft.Colors.RED_400,
+                    weight = ft.FontWeight.BOLD
+                    ),
+                padding=20,
+                alignment= ft.Alignment.CENTER
+            )
         table_container.update()
     #Container for table
     #thn call table on return
     #retrive all the players and dis
     table_container = ft.Container(
-        content=player_table(players)
+        content=player_table(players, open_edit_form)
     )
     
     statistics_container = ft.Container()
@@ -90,7 +114,7 @@ def players_page(page:ft.Page):
             
             updated_players = get_players()
             
-            table_container.content = player_table(updated_players)
+            table_container.content = player_table(updated_players, open_edit_form)
             table_container.update()
             
             update_statistics(updated_players)
@@ -167,36 +191,36 @@ def player_staticstics(title, count, icon,color, light_color):
             color=ft.Colors.BLACK_12,
             offset=ft.Offset(0,3)
         ),
-        content=ft.Row(
+    content=ft.Row(
+      controls=[
+          ft.Container(
+          padding=12,
+          bgcolor=light_color,
+          border_radius=12,
+          content=ft.Icon(
+              icon,
+              size=30,
+              color=color
+              
+      )
+      ),
+      ft.Column(
           controls=[
-              ft.Container(
-              padding=12,
-              bgcolor=light_color,
-              border_radius=12,
-              content=ft.Icon(
-                  icon,
-                  size=30,
-                  color=color
-                  
-              )
+              ft.Text(
+                  title,
+                  size=13,
+                  color=ft.Colors.GREY_600
               ),
-              ft.Column(
-                  controls=[
-                      ft.Text(
-                          title,
-                          size=13,
-                          color=ft.Colors.GREY_600
-                      ),
-                      ft.Text(
-                          str(count),
-                          size=28,
-                          weight=ft.FontWeight.BOLD,
-                          color=ft.Colors.BLACK
-                      )
-                  ],
-                  spacing=5,
-                  alignment=ft.MainAxisAlignment.CENTER
+              ft.Text(
+                  str(count),
+                  size=28,
+                  weight=ft.FontWeight.BOLD,
+                  color=ft.Colors.BLACK
               )
+          ],
+          spacing=5,
+          alignment=ft.MainAxisAlignment.CENTER
+      )
               
           ],  
           spacing=13

@@ -227,3 +227,49 @@ Reg Structure
           |
           v
      Player Table
+
+
+          Edit players
+          _________
+
+          Player Table
+     |
+     | Click Edit
+     v
+on_edit(player)
+     |
+     v
+Players Page
+     |
+     v
+Open Edit Dialog
+     |
+     v
+Pre-populated Form
+     |
+     v
+PATCH Request
+     |
+     v
+FastAPI
+     |
+     v
+JSON Storage
+
+
+     Communication 
+     __________
+     Flet
+  |
+  v
+player_api.py
+  |
+  | HTTP PATCH
+  v
+FastAPI
+  |
+  v
+edit_player()
+  |
+  v
+players.json

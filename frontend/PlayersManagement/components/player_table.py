@@ -1,6 +1,6 @@
 import flet as ft
 
-def player_table(players):
+def player_table(players, on_edit):
     
     #--------backend communicate with fronend here--
     rows=[]
@@ -31,9 +31,11 @@ ft.DataCell(ft.Text("Active" if status else "Inactive",
 ft.DataCell(
     ft.Row(
         controls=[
+            #Edit button
             ft.IconButton(
                 icon=ft.Icons.EDIT,
-                tooltip="Edit"
+                tooltip="Edit",
+                on_click = lambda e,p=player :on_edit(p)
             ),
             ft.IconButton(
                 icon=ft.Icons.DELETE,

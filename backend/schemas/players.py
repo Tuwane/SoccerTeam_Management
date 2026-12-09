@@ -38,11 +38,11 @@ class Player_Create(BaseModel):
 
 class Player_Update(BaseModel):
 
-    first_name: str | None = Field(default=None, min_length=8, max_length=30)
+    first_name: str | None = Field(default=None, min_length=2, max_length=30)
 
     middle_name: str | None = None
 
-    last_name: str | None = Field(default=None, min_length=8, max_length=30)
+    last_name: str | None = Field(default=None, min_length=2, max_length=30)
 
     nick_name: str | None = None
 
