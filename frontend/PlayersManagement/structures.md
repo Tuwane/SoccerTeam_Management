@@ -1,323 +1,114 @@
-PlayersManagement/
-│
-├── src/
-│   ├── main.py
-│   └── assets/
-│
-├── pages/
-│   ├── home.py
-│   ├── dashboard.py
-│   └── players.py
-│
-├── services/
-│   └── player_api.py
-│
-└── .gitignore
+PlayersManagement — Architecture & Project Structure
 
-main page structure 
+A cross-platform soccer team management system built with a Flet frontend and a FastAPI backend, following a clean Separation of Concerns (SoC) architecture.
 
-             main.py
-                |
-        -----------------
-        |               |
-     Sidebar        Content Area
-        |               |
-    Dashboard       Dashboard Page
-    Players         Players Page
-
-     ---------------------------------------------------------
-| Players Management              [+ Register Player]    |
-|                                                        |
-| -----------------------------------------------------  |
-| Total Players | Active Players | Inactive Players     |
-|      85       |       72        |        13            |
-| -----------------------------------------------------  |
-|                                                        |
-| Search Players                                         |
-| [ Search by name or jersey number... ]                 |
-|                                                        |
-| -----------------------------------------------------  |
-| Players List                                           |
-|                                                        |
-| ID | Name | Surname | Position | Jersey | Actions      |
-| -----------------------------------------------------  |
-|                                                        |
- ---------------------------------------------------------
-
----------Plan for next move-----
-
- PlayersManagement/
-│
-├── components/
-│   ├── player_search.py
-│   ├── player_table.py
-│   └── player_statistics.py
-│
-├── pages/
-│   ├── dashboard.py
-│   └── players.py
-│
-├── services/
-│
-├── src/
-│   └── main.py
-│
-└── tests/
+1. Directory Structure
 
 
-our connectional structure for API
+Current Structure
 
-We are doing separation of concerns
+Show Code
+Download diagram SVG
 
-FASTAPI BACKEND
-       |
-       | Returns JSON
-       |
-       v
-PLAYER_API.PY
-       |
-       | Retrieves player records
-       |
-       v
-PLAYERS PAGE
-       |
-       | Passes players as argument
-       |
-       v
-PLAYER_TABLE(PLAYERS)
-       |
-       v
-FLET DATATABLE
+Target Refactor Structure (Next Phase)
+
+Show Code
+Download diagram SVG
+
+2. Main Application & Page Layout
 
 
-player_api.py — communicates with FastAPI.
-players_page.py — coordinates the page and its components.
-player_table.py — displays the player records.
+Navigation Shell (main.py)
+
+Show Code
+Download diagram SVG
+
+Players Page Wireframe (pages/players.py)
+
+Show Code
+Download diagram SVG
+
+3. System Architecture & Separation of Concerns
 
 
-Mapping 
+Layer Responsibilities
 
-       FLET APPLICATION
-       (Desktop)
-             |
-             |
-       HTTP REQUEST
-             |
-             |
-       FASTAPI SERVER
-       (Laptop)
-             |
-             |
-       PLAYER SERVICE
-             |
-             |
-       JSON STORAGE
+• services/player_api.py: Handles all HTTP communication with the FastAPI backend.
+• pages/players.py: Coordinates page state, event handlers, and UI components.
+• components/player_table.py: Renders player records inside a Flet DataTable.
 
+System Deployment Mapping
 
-       Plan for next phases
+text
+FLET APPLICATION (Desktop)
+        │
+        │  HTTP Request
+        ▼
+FASTAPI SERVER (Laptop / Host)
+        │
+        ▼
+PLAYER SERVICE
+        │
+        ▼
+JSON STORAGE (players.json)
+Use code with caution.
 
-                 FLET APPLICATION
-                  |
-                  |
-             FASTAPI
-                  |
-          -----------------
-          |       |       |
-        News    Scores  Fixtures
-         API     API      API
-          |       |       |
-          -----------------
-                  |
-             JSON DATA
-                  |
-                  v
-           FLET INTERFACE
+Data Read Flow
+
+Show Code
+Download diagram SVG
+
+4. Feature Workflows
 
 
+Unified Form Design (player_form())
 
-           Communiction Flow
+A single reusable form component handles both creating and updating player records:
+Show Code
+Download diagram SVG
 
-Flet Frontend
-     |
-     | 1. User fills in registration form
-     |
-     v
-Register Player Button
-     |
-     | 2. HTTPX POST request
-     |
-     v
-FastAPI Backend
-     |
-     | 3. Validate Player_Create schema
-     |
-     v
-Player Service
-     |
-     | 4. Save player
-     |
-     v
-players.json
+Player Registration Modal & Flow
 
-Reg Structure
+Show Code
+Download diagram SVG
+Show Code
+Download diagram SVG
 
-       REGISTER NEW PLAYER
-  ─────────────────────────────
+Player Editing Workflow
 
-       PERSONAL INFORMATION
-
-  First Name       Middle Name
-  Last Name        Nickname
-  Age
-
-       FOOTBALL INFORMATION
-
-  Jersey Number    Position
-  Playing Role
-
-  ─────────────────────────────
-       [Cancel] [Register Player]
-
-
-       reg player structure
-
-                 REGISTER NEW PLAYER
-  ───────────────────────────────────
-
-       PERSONAL INFORMATION
-
-  First Name          Middle Name
-  Last Name           Nickname
-  Age
-
-       FOOTBALL INFORMATION
-
-  Jersey Number       Position
-  Playing Role
-
-  ───────────────────────────────────
-
-          Cancel       Register Player
-
-
-          Search tech
-          ____________
-             USER
-          |
-          v
-    Search TextField
-          |
-          v
-      on_change
-          |
-          v
-     Search Handler
-          |
-          v
-    player_api.py
-          |
-          v
-       FastAPI
-          |
-          v
-     players.json
-          |
-          v
-    Filtered Results
-          |
-          v
-     Player Table
-
-
-          Edit players
-          _________
-
-          Player Table
-     |
-     | Click Edit
-     v
-on_edit(player)
-     |
-     v
-Players Page
-     |
-     v
-Open Edit Dialog
-     |
-     v
-Pre-populated Form
-     |
-     v
-PATCH Request
-     |
-     v
-FastAPI
-     |
-     v
-JSON Storage
-
-
-     Communication 
-     __________
-     Flet
-  |
-  v
-player_api.py
-  |
-  | HTTP PATCH
-  v
-FastAPI
-  |
-  v
-edit_player()
-  |
-  v
-players.json
-
-
-     Register and Edit
-     one form two operation
-     _________________
-                  player_form()
-                  |
-          Is player supplied?
-             /         \
-           NO           YES
-           |             |
-      Registration    Editing
-           |             |
-          POST          PATCH
-
-
-          Editing work flow
-          _____________
-
-          PLAYER TABLE
-     |
-     | Click Edit
-     v
+text
+PLAYER TABLE
+     │
+     │  Click Edit
+     ▼
 open_edit_form(player)
-     |
-     v
-player_form(player=player)
-     |
-     v
-User changes information
-     |
-     v
+     │
+     ▼
+player_form(player=player)  <-- Pre-populated Form Dialog
+     │
+     │  User modifies fields & submits
+     ▼
 submit_player()
-     |
-     v
+     │
+     ▼
 update_player_handler(id, data)
-     |
-     v
-update_player() 
-     |
-     v
-FASTAPI PATCH
-     |
-     v
+     │
+     ▼
+update_player()  ──►  FastAPI (HTTP PATCH)  ──►  edit_player()  ──►  players.json
+     │
+     ▼
 get_players()
-     |
-     v
-Refresh table and statistics
+     │
+     ▼
+Refresh Player Table & Statistics
+Use code with caution.
+
+Search Architecture
+
+Show Code
+Download diagram SVG
+(Note: Currently supports instant client-side filtering on loaded player records, with room to scale to backend query parameters via player_api.py.)
+
+5. Future Roadmap (Next Phases)
+
+Buid SQL Data base

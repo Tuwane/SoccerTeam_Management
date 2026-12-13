@@ -16,7 +16,7 @@ def dashboard_page(page:ft.Page):
     header = ft.Column(
         controls=[
             ft.Text(
-                "players Management",
+                "Players Management",
                 size = 28,
                 weight= ft.FontWeight.BOLD
             ),

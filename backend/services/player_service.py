@@ -71,11 +71,6 @@ def create_player(player_data:Player_Create):
     
     return new_player
 
-def get_all_players():
-    players = load_players()
-    
-    return players
-
 def get_player_by_id(player_id:int):
     
     players = load_players()
@@ -88,32 +83,7 @@ def get_player_by_id(player_id:int):
         "Player not found"
     )
 
-def update_player(player_id:int, player_data:Player_Update):
-    players = load_players()
-    for ply in players:
-        if ply["id"] == player_id:
-            
-            update_data = player_data.model_dump(
-                exclude_unset=True
-            )
-            #change jersy number
-           # jersey_number = player_data["jersey_number"]
-            if "jersey_number" in update_data:
-                if is_jersey_number_taken(
-                    update_data["jersey_number"],
-                    exclude_player_id=player_id
-                ):
-                    raise ValueError(
-                        "jersey number already exists."
-                    )
-            ply.update(update_data)
-            
-            save_players(players)
-            return ply
-        
-    raise ValueError(
-        "Player not found"
-    )
+
 #--------Edit player
 def edit_player(player_id:int, player_data:Player_Update):
     players = load_players()

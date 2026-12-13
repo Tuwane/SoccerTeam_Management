@@ -102,11 +102,12 @@ def players_page(page:ft.Page):
     def search_players(e):
         search_term = e.control.value.strip().lower()
         
+        
         if not search_term:
-            current_players = get_players()
+            filtered_players = get_players()
         else:
             filtered_players = [
-                player for player in current_players
+                player for player in players
                 if search_term in player.get("first_name", "").lower()
                 or search_term in player.get("last_name", "").lower()
                 #fix nickname here to work

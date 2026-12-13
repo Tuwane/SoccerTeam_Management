@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from routers.players import router as players_router
 from routers.weather_route import router as weather_router
+import time
+from fastapi import Request
 app = FastAPI(
     title="Players Management API",
     description="API for Mananging football players and team",
@@ -16,3 +18,19 @@ async def home_page():
         "message":"Wellcome to Players Management API"
     }
     
+#COREMiddleware CUSTOM REQUEST MONITORING MIDDLEWARE
+@app.middleware("http")
+async def monitor_requests(request: Request, call_next):
+    
+    start_time = time.time()
+    
+    response = await call_next(request)
+    
+    process_time = time.time() - start_time
+    
+    print("METHOD:", request.method)
+    print("URL:", request.url.path)
+    print("STATUS:", response.status_code)
+    print("PROCESSING TIME:",process_time)
+    
+    return response

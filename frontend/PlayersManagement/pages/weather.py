@@ -3,7 +3,7 @@ import asyncio
 import requests
 
 API_URL = [
-    "http://127.0.0",
+    "http://127.0.0.1:9000/weather/",
     "http://192.168.137.2:9000/weather/",
     "http://192.168.56",
     "http://192.168.18",

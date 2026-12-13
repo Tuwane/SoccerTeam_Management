@@ -1,9 +1,17 @@
 import json
+import os
 from pathlib import Path
 
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+STORAGE_DIR = Path(
+    os.getenv(
+        "PLAYERS_STORAGE_DIR",
+        str(BASE_DIR / "storage_team")
+    )
+)
 
 PLAYER_FILE = BASE_DIR / "storage_team"/"players.json"
 
@@ -26,7 +34,7 @@ def load_players() -> list[dict]:
             ) 
         return players
     
-    except json.JSONDecodeError:
+    except json.JSONDecodeError as error:
         raise RuntimeError(
             "Player Json file contain invalid data"
         ) from error
@@ -40,6 +48,11 @@ def load_players() -> list[dict]:
 def save_players(players: list[dict])->None:
     
     try:
+        PLAYER_FILE.parent.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+        
         with open(PLAYER_FILE, "w", encoding="utf-8") as play:
             json.dump(players,play, indent=4)
             

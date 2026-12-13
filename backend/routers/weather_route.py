@@ -13,15 +13,15 @@ router = APIRouter(
 
 def decode_weather_code(val:int ) ->str:
     if val ==0:
-        return "Clear Sky",
+        return "Clear Sky"
     elif val in (1,2,3):
-        return "Partly cloud",
+        return "Partly cloud"
     elif val in (45, 48):
         return "Foggy",
     elif val in (51,53,55,61,63,65,80,81,82):
         return "Rainy",
     elif val in (95,96,99):
-        return "Thuderstorm",
+        return "Thuderstorm"
     return "Cloudy"
 
 @router.get("/")
@@ -51,5 +51,5 @@ def get_live_weather(
     except Exception as er:
         raise HTTPException(
             status_code=status.HTTP_502_BAD_GATEWAY,
-            detail=f"Error Featch weather:[er]"
+            detail=f"Error Featch weather:{er}"
         )
