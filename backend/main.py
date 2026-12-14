@@ -3,6 +3,11 @@ from routers.players import router as players_router
 from routers.weather_route import router as weather_router
 import time
 from fastapi import Request
+from database.connection import engine, Base
+from database import models
+
+Base.metadata.create_all(bind=engine)
+
 app = FastAPI(
     title="Players Management API",
     description="API for Mananging football players and team",

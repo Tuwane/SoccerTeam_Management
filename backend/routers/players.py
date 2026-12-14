@@ -1,100 +1,110 @@
-from fastapi import APIRouter,HTTPException,status
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    status,
+    Depends
+)
 from schemas.players import Player_Create, Player_Update
-from services.player_service import (
+
+from services.player_db_service import(
     create_player,
     get_all_players,
     get_player_by_id,
     edit_player,
     delete_player,
     delete_all
-) 
-                                
+    
+)
+from sqlalchemy.orm import Session
+from database.connection import get_db
+from exceptions.player_exception import DuplicateJerseyNumberError
 
 
+
+import os
+ENABLE_DELETE_ALL = os.getenv(
+    "ENABLE_DELETE_ALL",
+    "true"
+).lower() == "true"
 
 router = APIRouter(
     prefix="/players",
     tags=["Players"]
 )
 
-@router.get("/")
-async def read_all():
-    try:
-        return get_all_players()
-    except RuntimeError as error:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=str(error)
-        )
-                
 
-@router.post("/")
-def register_player(player_data:Player_Create):
-    try:
-        return create_player(player_data)
-    except RuntimeError as error:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=str(error)
-        )
-     
+@router.get("/")
+def read_all(db: Session = Depends(get_db)):
     
-    except ValueError as error:
-        raise HTTPException(
-            status_code = status.HTTP_400_BAD_REQUEST,
-            detail=str(error)
-        )
+    return get_all_players(db)
 
 @router.get("/{player_id}")
-async def read_player(player_id:int):
+def read_player(
+    player_id:int, 
+    db:Session = Depends(get_db)
+):
     try:
-        return get_player_by_id(player_id)
+        return get_player_by_id(db, player_id)
     except ValueError as error:
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail=str(error)
-        )
-    except RuntimeError as error:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=str(error)
-        )
-        
-@router.patch("/{player_id}")
-def update_player(player_id:int, player_data:Player_Update):
-    try:
-        return edit_player(player_id , player_data)
-    
-    
-    except ValueError as error:
-            raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=str(error)
-            )
-    except RuntimeError as error:
+        )
+
+@router.post("/")
+def register_player(
+    player_data: Player_Create,
+    db:Session = Depends(get_db)
+):
+    try:
+        return create_player(db, player_data)
+    except DuplicateJerseyNumberError as error:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=status.HTTP_409_CONFLICT,
             detail=str(error)
         )
-            
+
+@router.patch("/{player_id}")
+def update(player_id:int,
+           player_data:Player_Update,
+           db:Session = Depends(get_db)
+           ):
+    try:
+        return edit_player(db, player_id,player_data)
+    
+    except DuplicateJerseyNumberError as error:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=str(error)
+        )
 @router.delete("/{player_id}")
-def delete_player_single(player_id:int):
-    
+def delete_player_single(
+    player_id:int,
+    db:Session = Depends(get_db)
+):
     try:
-        return delete_player(player_id)
+        return delete_player(db,player_id)
     
     except ValueError as error:
         raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=str(error)
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(error)
         )
-@router.delete("/")
-def delete_all_players_route():
-    try:
-        return delete_all()
+
+
+
+if ENABLE_DELETE_ALL:
     
-    except ValueError as error:
-        raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=str(error)
-        )
+    @router.delete("/")
+    def delete_all_players_route(
+        db: Session = Depends(get_db)
+    ):
+        try:
+            return delete_all(db)
+        
+        except Exception:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Unable to delete all players"
+            )
+

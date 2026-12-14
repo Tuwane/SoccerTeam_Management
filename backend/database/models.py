@@ -29,4 +29,6 @@ class Player(Base):
 
     player_role = Column(String(40), nullable=False)
 
-    is_active = Column(Boolean, default=True, nullable=False)
+    is_active = Column(
+        Boolean, default=True,
+        server_default="true",nullable=False)
