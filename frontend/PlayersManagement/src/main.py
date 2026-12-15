@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-
+import os
 
 import flet as ft
 
@@ -82,4 +82,9 @@ def main(page:ft.Page):
     
     
 if __name__ == "__main__":
+    ft.run(main)
+    
+    os.environ["FLET_FORCE_WEBSERVER"] = "true"
+    os.environ["FLET_SERVICE_PORT"] = os.environ.get("PORT","8000")
+    
     ft.run(main)
