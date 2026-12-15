@@ -9,7 +9,8 @@ authors = [
 ]
 dependencies = [
     "flet>=1.1.4",
-    "httpx>=0.27"
+    "httpx>=0.27",
+    "requests>=2.31"
 ]
 
 [dependency-groups]
