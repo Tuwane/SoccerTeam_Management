@@ -2,8 +2,10 @@
 
 import httpx
 
-BASE_URL = "http://127.0.0.1:9000"
+#BASE_URL = "http://127.0.0.1:9000"
 #BASE_URL = "http://192.168.137.2:9000"
+BASE_URL = "https://players-management-api.onrender.com"
+
 
 def get_players():
     try:

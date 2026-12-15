@@ -16,7 +16,7 @@ def main(page:ft.Page):
     
     page.title="Players Management"
     page.window.width = 700
-    page.window.width = 500
+    page.window.height = 500
     
     content_area = ft.Container(
         content=dashboard_page(page),
@@ -26,11 +26,11 @@ def main(page:ft.Page):
     
     def open_dashboard(e):
         content_area.content = dashboard_page(page)
-        page.update
+        page.update()
         
     def open_player(e):
         content_area.content = players_page(page)
-        page.update
+        
         
         page.update()
         
