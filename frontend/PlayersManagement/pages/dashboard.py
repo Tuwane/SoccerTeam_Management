@@ -195,6 +195,9 @@ def dashboard_page(page:ft.Page):
                 cards,
                 middle_row
         ],
+        spacing =20,
+        scroll=ft.ScrollMode.AUTO,
+        expand=True
         ),
         padding=25,
         expand=True

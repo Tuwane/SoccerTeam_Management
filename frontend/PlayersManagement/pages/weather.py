@@ -1,13 +1,21 @@
 import flet as ft
 import asyncio
-import requests
+import requests , os
 
-API_URL = [
+"""API_URL = [
     "http://127.0.0.1:9000/weather/",
     "http://192.168.137.2:9000/weather/",
     "http://192.168.56",
     "http://192.168.18",
-]
+    "API_BASE_URL"
+]"""
+
+API_BASE_URL = os.getevn(
+    "API_BASE_URL",
+    "http://127.0.0.1:9000/weather/"
+)
+
+WEATHER_URL = f"{API_BASE_URL.rstrip('/')}/weather/"
 
 def weather_card(page:ft.Page,
                  city="Veeriniging",

@@ -1,6 +1,6 @@
 import sys
 from pathlib import Path
-import os
+
 
 import flet as ft
 
@@ -12,16 +12,32 @@ from pages.dashboard import dashboard_page
 from pages.players_data import players_page
 
 
+
 def main(page:ft.Page):
     
-    page.title="Players Management"
-    page.window.width = 700
-    page.window.height = 500
+    page.title="Players Management by Tuwane"
+    page.padding=0
+    def on_resize(e):
+        if page.width < 768:
+            sidebar.visible = False
+            mobile_nav.visible =True
+        else:
+            sidebar.visible = True
+            mobile_nav.visible = False
+            
+        print("SCREEN WIDTH:", page.width)    
+            
+        page.update()
+        
+    page.on_resize = on_resize
+    
     
     content_area = ft.Container(
         content=dashboard_page(page),
         expand=True
     )
+    
+    
     
     
     def open_dashboard(e):
@@ -69,7 +85,30 @@ def main(page:ft.Page):
         )
     )
     
-    page.add(
+    mobile_nav = ft.Container(
+        visible=False,
+        bgcolor=ft.Colors.BLUE_GREY_900,
+        padding=10,
+        content=ft.Row(
+            controls=[
+                ft.Button(
+                    "Dashboard",
+                    icon=ft.Icons.DASHBOARD,
+                    on_click=open_dashboard,
+                    expand=True
+                ),
+                ft.Button(
+                    "Players",
+                    icon=ft.Icons.GROUP,
+                    on_click=open_player,
+                    expand=True
+                )
+            ],
+            alignment = ft.MainAxisAlignment.SPACE_EVENLY
+        )
+    )
+    
+    """page.add(
         ft.Row(
             controls=[
                 sidebar,
@@ -78,13 +117,24 @@ def main(page:ft.Page):
             expand=True,
             spacing=0
         )
+    )"""
+    page.add(
+        ft.Column(
+            controls=[
+                ft.Row(
+                    controls=[
+                        sidebar,
+                        content_area
+                    ],
+                    expand=True,
+                    spacing= 0
+                ),
+                mobile_nav
+            ],
+            expand=True,
+            spacing=0
+        )
     )
+    on_resize(None)
     
-    
-if __name__ == "__main__":
-    ft.run(main)
-    
-    os.environ["FLET_FORCE_WEBSERVER"] = "true"
-    os.environ["FLET_SERVICE_PORT"] = os.environ.get("PORT","8000")
-    
-    ft.run(main)
+ft.run(main)
