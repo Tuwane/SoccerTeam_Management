@@ -17,6 +17,12 @@ def main(page:ft.Page):
     
     page.title="Players Management by Tuwane"
     page.padding=0
+    page.theme = ft.Theme(
+        color_scheme = ft.ColorScheme(
+            on_surface=ft.Colors.BLACK
+        )
+
+    )
     def on_resize(e):
         if page.width < 768:
             sidebar.visible = False
