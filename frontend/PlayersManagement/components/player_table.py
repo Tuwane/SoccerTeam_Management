@@ -56,9 +56,11 @@ ft.DataCell(
        
         expand=True,
         content=ft.Column(
+            scroll = ft.ScrollMode.AUTO,
             controls=[
-                
-                
+               ft.Row( 
+                      scroll = ft.ScrollMode.AUTO,
+                    controls=[
                 ft.DataTable(
                     
                     column_spacing=25,
@@ -82,8 +84,10 @@ ft.DataCell(
                     ],
                     rows=rows
                 )
+                
+            ]
+        )   
             ],
-            scroll=ft.ScrollMode.AUTO
-            
+         
         )
     )

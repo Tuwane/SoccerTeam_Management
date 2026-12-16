@@ -155,7 +155,7 @@ def players_page(page:ft.Page):
         )
         inactive_players = total_players - active_players
         
-        statistics_container.content = ft.Row(
+        statistics_container.content = ft.ResponsiveRow(
                 controls=[
                     player_staticstics(
                         "Totla Players",
@@ -180,7 +180,8 @@ def players_page(page:ft.Page):
                         ft.Colors.RED_50
                     )
                 ],
-                spacing=15
+                spacing=15,
+                run_spacing=15
             )
         if refresh:
             statistics_container.update()
@@ -226,7 +227,7 @@ def players_page(page:ft.Page):
   
     
         
-    page_header=ft.Row(
+    page_header=ft.ResponsiveRow(
         controls=[
             ft.Text(
                 "Players Management",

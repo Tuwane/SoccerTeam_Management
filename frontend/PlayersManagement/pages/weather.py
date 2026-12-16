@@ -1,6 +1,7 @@
 import flet as ft
 import asyncio
-import requests , os
+import requests 
+import os
 
 """API_URL = [
     "http://127.0.0.1:9000/weather/",
@@ -10,9 +11,9 @@ import requests , os
     "API_BASE_URL"
 ]"""
 
-API_BASE_URL = os.getevn(
+API_BASE_URL = os.getenv(
     "API_BASE_URL",
-    "http://127.0.0.1:9000/weather/"
+    "http://127.0.0.1:9000"
 )
 
 WEATHER_URL = f"{API_BASE_URL.rstrip('/')}/weather/"
@@ -62,14 +63,16 @@ def weather_card(page:ft.Page,
     
     async def fetch_from_backend():
         while True:
-            connected = False
-            for url in API_URL:
             
                 try:
                         
                     response =await asyncio.to_thread(
-                        requests.get, url,
-                        params={"lat":lat,"lon":lon,"city": city },
+                        requests.get, 
+                        WEATHER_URL,
+                        params={"lat":lat,
+                                "lon":lon,
+                                "city": city
+                                },
                         timeout=11
                         
                         
@@ -82,18 +85,17 @@ def weather_card(page:ft.Page,
                     conditions.value = data["condition"]
         
                     icon, color = get_icon_style(data["weather_value"])
+                    
                     weather_icon.name = icon
                     weather_icon.color = color
-                    page.update()
-                    connected = True
-                    break
-                except Exception:
-                    continue
-            if not connected:
-                conditions.value = "Backend offline .."
+                except Exception as error:
+                    print("WEATHER ERROR:", error)
+                    conditions.value = "Weather service unavailable"
+                        
                 page.update()
+                    
+                await asyncio.sleep(600)
                 
-            await asyncio.sleep(600)
     page.run_task(fetch_from_backend)
         
                 
@@ -101,13 +103,11 @@ def weather_card(page:ft.Page,
         content=ft.Row(
             controls=[
             ft.Container(
-                content=ft.Icon(ft.Icons.WB_SUNNY,
-                size=35,
-                color = ft.Colors.AMBER_700,
-                ),
+                content=weather_icon,
                 padding = 15,
                 bgcolor=ft.Colors.AMBER_100,
-                border_radius= 13
+                border_radius = 13
+                
                             
             ),
             ft.Column(

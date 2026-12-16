@@ -47,8 +47,8 @@ def player_form(on_register, player=None):
     age = ft.TextField(
         label="Age",
         keyboard_type=ft.KeyboardType.NUMBER,
-        value= str(player.get("age", "")) if player else "",
-        width=180
+        value= str(player.get("age", "")) if player else ""
+        
     )
 
     jersey_number = ft.TextField(
@@ -107,10 +107,11 @@ def player_form(on_register, player=None):
             on_register(player_data)
 
     return ft.Container(
-        width=650,
-        padding=20,
+        
+        padding=15,
         bgcolor=ft.Colors.WHITE,
         border_radius=13,
+        expand=True,
         content=ft.Column(
             controls=[
                 ft.Text(
@@ -118,11 +119,43 @@ def player_form(on_register, player=None):
                     size=18,
                     weight=ft.FontWeight.BOLD
                 ),
-
-                ft.Row([first_name, middle_name]),
-                ft.Row([last_name, nick_name]),
-                ft.Row([age]),
-
+                ft.ResponsiveRow(
+                    controls=[
+                        ft.Container(first_name, col={"xs": 12, "md": 6}),
+                        ft.Container(middle_name, col={"xs": 12, "md": 6}),
+                    ],
+                    spacing=10,
+                    run_spacing=10
+                ),
+                ft.ResponsiveRow(
+                   controls=[
+                       ft.Container(last_name, col={"xs": 12, "md": 6}),
+                       ft.Container(nick_name, col={"xs": 12, "md": 6}),
+                   ],
+                   spacing=10,
+                   run_spacing=10
+                ),
+                ft.ResponsiveRow(
+                    controls=[
+                        ft.Container(age, col={"xs": 12, "md": 6}),
+                        
+                    ]
+                ),
+                ft.ResponsiveRow(
+                   controls=[
+                       ft.Container(jersey_number, col={"xs": 12, "md": 6}),
+                       ft.Container(position, col={"xs": 12, "md": 6}),
+                   ],
+                   spacing=10,
+                   run_spacing=10
+                ),
+                ft.ResponsiveRow(
+                    controls=[
+                        ft.Container(player_role, col={"xs": 12, "md": 12}),
+                        
+                    ]
+                ),
+                
                 ft.Divider(),
 
                 ft.Text(
@@ -131,10 +164,7 @@ def player_form(on_register, player=None):
                     weight=ft.FontWeight.BOLD
                 ),
 
-                ft.Row([jersey_number, position]),
-                player_role,
-
-
+                
 
                 ft.Button(
                     content="Update Player" if player else "Register Player",
